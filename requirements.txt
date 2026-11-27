@@ -1,0 +1,6 @@
+# CampaignIQ dashboard — tested with Python 3.12, streamlit 1.67, plotly 7.1, pandas 3.1, numpy 2.5
+streamlit>=1.40
+plotly>=5.18
+pandas>=2.1
+numpy>=1.26
+watchdog>=4.0   # auto-reload when app.py is saved

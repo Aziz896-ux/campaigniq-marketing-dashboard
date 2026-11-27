@@ -1,0 +1,262 @@
+{
+  "project_name": "CampaignIQ: Marketing Performance Intelligence",
+  "project_id": "ITM614-P03-CAMPAIGNIQ",
+  "business_domain": "Digital marketing",
+  "business_problem": "A B2B software company wants to understand marketing efficiency across channels and campaigns and anticipate future qualified lead generation to plan budgets and sales capacity.",
+  "intended_user": "Marketing Director",
+  "target_column": "value",
+  "target_description": "Daily qualified leads (marketing-qualified leads accepted by lead scoring) per channel-campaign segment.",
+  "target_unit": "qualified leads (count)",
+  "frequency": "daily",
+  "historical_start_date": "2024-01-01",
+  "historical_end_date": "2025-12-30",
+  "test_start_date": "2025-10-08",
+  "test_end_date": "2025-12-30",
+  "future_forecast_start_date": "2025-12-31",
+  "future_forecast_end_date": "2026-01-13",
+  "forecast_horizon": {
+    "value": 14,
+    "unit": "days",
+    "definition": "horizon h = number of days between the target date and the forecast origin (h = 1..14). Each forecast origin produces a direct multi-step forecast for the next 14 days using only data up to the origin.",
+    "test_design": "Rolling-origin backtest with 6 non-overlapping origins spaced 14 days apart, so every test date has exactly one prediction per segment (84 test days).",
+    "test_forecast_origins": [
+      "2025-10-07",
+      "2025-10-21",
+      "2025-11-04",
+      "2025-11-18",
+      "2025-12-02",
+      "2025-12-16"
+    ],
+    "future_design": "One origin = last historical date; forecasts for the next 14 days. Actuals are unknown (missing).",
+    "future_forecast_origin": "2025-12-30"
+  },
+  "model_name": "LSTM",
+  "model_family": "Recurrent neural network (Long Short-Term Memory)",
+  "prediction_provenance": "SIMULATED MODEL OUTPUTS",
+  "prediction_description": "Predictions are SIMULATED MODEL OUTPUTS created for teaching. No LSTM network was trained. They come from a transparent seasonal-baseline procedure (day-of-week profile, recent level, damped trend and last-year seasonal ratio) computed only from data available at the forecast origin. Random, horizon-dependent, autocorrelated perturbations were then added (seed 1303) to emulate the error profile of a neural forecaster. The label 'LSTM' represents the course's educational context, not verified model provenance. Future forecasts never use future actual values.",
+  "metrics": {
+    "evaluation_split": "test",
+    "MAE": 9.6361,
+    "RMSE": 15.2764,
+    "sMAPE": 29.0073,
+    "unit_MAE_RMSE": "qualified leads (count)",
+    "unit_sMAPE": "percent (0-200)",
+    "n_observations": 1008,
+    "aggregation": "Computed over all test rows (every segment and date) in predictions.csv, with values exactly as stored in the file.",
+    "MAE_formula": "MAE = mean(|F_i - A_i|)",
+    "RMSE_formula": "RMSE = sqrt(mean((F_i - A_i)^2))",
+    "sMAPE_formula": "sMAPE = 100/n * sum_i( 2*|F_i - A_i| / (|A_i| + |F_i|) )",
+    "sMAPE_zero_denominator_handling": "If |A_i| + |F_i| = 0 for an observation (actual and forecast both zero), that observation contributes 0 to the sum but is still counted in n.",
+    "by_horizon": {
+      "horizon_1_7": {
+        "MAE": 8.945,
+        "RMSE": 13.8413,
+        "sMAPE": 27.5061,
+        "n_observations": 504
+      },
+      "horizon_8_14": {
+        "MAE": 10.3272,
+        "RMSE": 16.5879,
+        "sMAPE": 30.5085,
+        "n_observations": 504
+      }
+    },
+    "by_segment": {
+      "DISPLAY_AWARE": {
+        "MAE": 3.2238,
+        "RMSE": 4.084,
+        "sMAPE": 47.6512,
+        "n_observations": 84
+      },
+      "DISPLAY_LEADGEN": {
+        "MAE": 5.083,
+        "RMSE": 6.665,
+        "sMAPE": 21.2463,
+        "n_observations": 84
+      },
+      "DISPLAY_RETARGET": {
+        "MAE": 9.1838,
+        "RMSE": 11.1867,
+        "sMAPE": 21.042,
+        "n_observations": 84
+      },
+      "EMAIL_AWARE": {
+        "MAE": 2.7155,
+        "RMSE": 3.9988,
+        "sMAPE": 58.6518,
+        "n_observations": 84
+      },
+      "EMAIL_LEADGEN": {
+        "MAE": 12.6817,
+        "RMSE": 20.8188,
+        "sMAPE": 23.6154,
+        "n_observations": 84
+      },
+      "EMAIL_RETARGET": {
+        "MAE": 12.8465,
+        "RMSE": 18.0727,
+        "sMAPE": 17.5927,
+        "n_observations": 84
+      },
+      "SEARCH_AWARE": {
+        "MAE": 3.8824,
+        "RMSE": 5.4137,
+        "sMAPE": 51.2272,
+        "n_observations": 84
+      },
+      "SEARCH_LEADGEN": {
+        "MAE": 24.965,
+        "RMSE": 31.0503,
+        "sMAPE": 17.3031,
+        "n_observations": 84
+      },
+      "SEARCH_RETARGET": {
+        "MAE": 15.7323,
+        "RMSE": 21.0512,
+        "sMAPE": 13.1131,
+        "n_observations": 84
+      },
+      "SOCIAL_AWARE": {
+        "MAE": 3.283,
+        "RMSE": 4.4677,
+        "sMAPE": 41.6795,
+        "n_observations": 84
+      },
+      "SOCIAL_LEADGEN": {
+        "MAE": 10.5463,
+        "RMSE": 12.8008,
+        "sMAPE": 18.459,
+        "n_observations": 84
+      },
+      "SOCIAL_RETARGET": {
+        "MAE": 11.4896,
+        "RMSE": 14.7564,
+        "sMAPE": 16.5059,
+        "n_observations": 84
+      }
+    },
+    "benchmark_seasonal_naive": {
+      "description": "Same-weekday value from the last observed week before each origin (not in predictions.csv).",
+      "MAE": 12.6706,
+      "RMSE": 20.311,
+      "sMAPE": 36.8429,
+      "n_observations": 1008
+    }
+  },
+  "available_segments": [
+    {
+      "segment_id": "DISPLAY_AWARE",
+      "channel": "Display",
+      "campaign_category": "Brand Awareness"
+    },
+    {
+      "segment_id": "DISPLAY_LEADGEN",
+      "channel": "Display",
+      "campaign_category": "Lead Generation"
+    },
+    {
+      "segment_id": "DISPLAY_RETARGET",
+      "channel": "Display",
+      "campaign_category": "Retargeting"
+    },
+    {
+      "segment_id": "EMAIL_AWARE",
+      "channel": "Email",
+      "campaign_category": "Brand Awareness"
+    },
+    {
+      "segment_id": "EMAIL_LEADGEN",
+      "channel": "Email",
+      "campaign_category": "Lead Generation"
+    },
+    {
+      "segment_id": "EMAIL_RETARGET",
+      "channel": "Email",
+      "campaign_category": "Retargeting"
+    },
+    {
+      "segment_id": "SEARCH_AWARE",
+      "channel": "Paid Search",
+      "campaign_category": "Brand Awareness"
+    },
+    {
+      "segment_id": "SEARCH_LEADGEN",
+      "channel": "Paid Search",
+      "campaign_category": "Lead Generation"
+    },
+    {
+      "segment_id": "SEARCH_RETARGET",
+      "channel": "Paid Search",
+      "campaign_category": "Retargeting"
+    },
+    {
+      "segment_id": "SOCIAL_AWARE",
+      "channel": "Social Media",
+      "campaign_category": "Brand Awareness"
+    },
+    {
+      "segment_id": "SOCIAL_LEADGEN",
+      "channel": "Social Media",
+      "campaign_category": "Lead Generation"
+    },
+    {
+      "segment_id": "SOCIAL_RETARGET",
+      "channel": "Social Media",
+      "campaign_category": "Retargeting"
+    }
+  ],
+  "segment_definition": "segment_id identifies one marketing channel-campaign category combination (4 channels x 3 categories = 12 segments). Example: SEARCH_LEADGEN = Paid Search, Lead Generation campaigns.",
+  "business_kpis": [
+    {
+      "name": "Ad spend",
+      "definition": "sum(ad_spend_usd)",
+      "unit": "USD"
+    },
+    {
+      "name": "Qualified leads",
+      "definition": "sum(value)",
+      "unit": "leads"
+    },
+    {
+      "name": "Cost per qualified lead",
+      "definition": "sum(ad_spend_usd) / sum(value)",
+      "unit": "USD"
+    },
+    {
+      "name": "Click-through rate",
+      "definition": "sum(clicks) / sum(impressions)",
+      "unit": "%"
+    },
+    {
+      "name": "Lead-to-customer conversion",
+      "definition": "sum(conversions) / sum(leads)",
+      "unit": "%"
+    },
+    {
+      "name": "ROAS",
+      "definition": "sum(attributed_revenue_usd) / sum(ad_spend_usd)",
+      "unit": "ratio"
+    }
+  ],
+  "dataset_description": "730 days (2024-01-01 to 2025-12-30) of daily observations for 12 channel-campaign series. Includes ad spend, impressions, clicks, leads, qualified leads (target), conversions to paying customers, attributed revenue, cost per lead, campaign flight indicator, business events and a data-quality flag. The funnel is consistent: clicks <= impressions, qualified leads <= leads, conversions <= qualified leads. Conversions and revenue are attributed to the day the lead was created (same-day attribution simplification).",
+  "row_counts": {
+    "historical_data": 8760,
+    "predictions_test": 1008,
+    "predictions_future": 168
+  },
+  "limitations": [
+    "All data are SYNTHETIC and generated for teaching. They imitate realistic business behaviour but describe no real company.",
+    "Predictions are SIMULATED MODEL OUTPUTS. No neural network was trained; the model name is an educational context only.",
+    "Forecasts are point forecasts without calibrated prediction intervals.",
+    "Metrics are computed on a single 84-day test period (6 origins x 14 days) and may not generalise to other periods.",
+    "A two-day tracking outage (data_quality_flag = tracking_outage) recorded zero leads for Social; these are data errors, not real demand.",
+    "The simulated forecaster does not know future campaign flights or budget changes, so it lags flight starts and ends.",
+    "Brand Awareness segments have small daily counts, so percentage errors (sMAPE) are naturally higher."
+  ],
+  "data_generation": {
+    "synthetic": true,
+    "random_seed_data": 303,
+    "random_seed_predictions": 1303,
+    "generator": "Instructor_Resources/generation_scripts/generate_data.py"
+  }
+}
